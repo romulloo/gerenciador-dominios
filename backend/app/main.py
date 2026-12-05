@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.database import Base, engine
 from app import models
 from app.rotas_auth import router as  auth_router
+from app.rotas_dominios import router as dominios_router
 
 
 Base.metadata.create_all(bind=engine)
@@ -18,6 +19,7 @@ app.add_middleware(
 )
 
 app.include_router(auth_router)
+app.include_router(dominios_router)
 
 @app.get("/saude")
 def verificar_saude():
