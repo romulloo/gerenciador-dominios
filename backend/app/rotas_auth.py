@@ -51,7 +51,6 @@ def cadastrar_usuario(dados: CadastroEntrada, banco: Session = Depends(obter_ban
     return{
         "mensagem": "Cadastro realizado. Confirme o código na tela de verificação.",
         "email": novo_usuario.email,
-        "codigo_verificacao_dev": codigo,
     }
 
 @router.post("/verificar")
@@ -108,7 +107,6 @@ def reenviar_codigo(dados: ReenvioCodigoEntrada, banco: Session = Depends(obter_
 
     return{
         "mensagem": "Novo código gerado com sucesso",
-        "codigo_verificacao_dev": codigo,
     }
 
 @router.post("/login", response_model=TokenSaida)
